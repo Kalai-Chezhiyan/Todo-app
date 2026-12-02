@@ -1,20 +1,23 @@
 import { useState } from "react";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
-import { Apps, Attach, Cancel, FontType, Search } from "../../assets/Assets";
-import { formatTimestampForInput } from "../../utils/constants";
+import { Cancel } from "../../assets/Assets";
 import Button from "../../components/Button/Button";
 import Input from "../../components/Input/Input";
+import { formatTimestampForInput } from "../../utils/constants";
 
 export default function Edit(props) {
   const navigate = useNavigate();
   const location = useLocation();
   const { id } = useParams();
   const taskIndex = location.state?.i ?? Number(id);
-  const exixtingTasks = JSON.parse(localStorage.getItem("tasks")) || [];
-  const selectedTasks = location.state?.data || exixtingTasks[taskIndex] || {};
+  const exixtingTasks =
+    props.tasks || JSON.parse(localStorage.getItem("tasks")) || [];
+  const selectedTasks =
+    location.state?.data || exixtingTasks.find((task) => task.id === id) || {};
   const [editTasks, setEditTasks] = useState({
+    id: selectedTasks.id || id,
     title: selectedTasks.title || "",
-    timestamp: +new Date(),
+    timestamp: selectedTasks.timestamp || +new Date(),
     detail: selectedTasks.detail || "",
     assignee: selectedTasks.assignee,
     category: [],

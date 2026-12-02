@@ -7,6 +7,7 @@ import {
   Clock,
   Complete,
   OnGoing,
+  ProfileImage,
   TaskImage,
 } from "../../assets/Assets";
 import EventCard, { TaskCard } from "../../components/Card/Card";
@@ -44,7 +45,7 @@ export default function Home(props) {
     },
   ];
   const handleEdit = (data, i) => {
-    navigate("/edit", { state: { data, i } });
+    navigate(`/edit/${data.id}`, { state: { data, i } });
   };
   console.log(props.tasks, "props.tasks");
   return (
@@ -52,7 +53,16 @@ export default function Home(props) {
       <div className="w-full">
         <div className="flex justify-between">
           <div>
-            <div className="text-4xl font-serif">Hi,User👋</div>
+            <div className="flex gap-2">
+              <div
+                className="flex items-center"
+                onClick={() => navigate("/profile")}
+              >
+                <ProfileImage />
+              </div>
+              <div className="text-4xl font-serif">Hi,User👋</div>
+            </div>
+
             <div className="text-16 text-gray-500  font-serif">
               Your Daily Adventure Starts Now
             </div>

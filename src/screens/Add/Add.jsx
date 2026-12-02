@@ -51,7 +51,12 @@ export default function Add(props) {
         if (e) e.preventDefault();
         console.log(value, "value");
         if (!isAllFilled) return;
-        props.setTasks((pre) => [...pre, value]);
+        const newTask = {
+          id: crypto.randomUUID(),
+          ...value,
+          timestamp: +new Date(),
+        };
+        props.setTasks((pre) => [...pre, newTask]);
 
         setValue({
           title: "",

@@ -1,4 +1,4 @@
-import { Cancel } from "../../assets/Assets";
+import { Cancel, RightArrow } from "../../assets/Assets";
 import { formatTimestampForInput } from "../../utils/constants";
 
 export default function EventCard(props) {
@@ -39,6 +39,25 @@ export const TaskCard = (props) => {
           <Cancel />
         </div>
         <div onClick={props.onCompleteTask}>{props.select}</div>
+      </div>
+    </div>
+  );
+};
+
+export const ProfileCard = (props) => {
+  return (
+    <div
+      className="border w-full h-18 flex justify-between items-center rounded-2xl p-4"
+      onClick={props.event}
+    >
+      <div className="flex gap-3 ">
+        <div className="w-10 h-10 bg-gray-200 flex items-center justify-center rounded-lg">
+          {props.icon}
+        </div>
+        <div className="flex items-center"> {props.name}</div>
+      </div>
+      <div>
+        <RightArrow />
       </div>
     </div>
   );

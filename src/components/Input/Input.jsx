@@ -8,6 +8,7 @@ export default function Input(props) {
       value={props.value}
       onChange={props.onChange}
       required={props.required}
+      autoCapitalize={props.value}
     />
   );
 }
